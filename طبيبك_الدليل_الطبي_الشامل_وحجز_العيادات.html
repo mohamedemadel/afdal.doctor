@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- وسوم السيو الأساسية للظهور في محركات البحث -->
+    <title>طبيبك | الدليل الطبي الشامل للأطباء والعيادات ومواعيد الحجز</title>
+    <meta name="description" content="ابحث عن أفضل الأطباء في جميع التخصصات الطبية (باطنة، عظام، علاج طبيعي، أسنان، أطفال، جلدية، عيون، قلب). تعرف على المؤهلات العلمية، عناوين العيادات، أيام ومواعيد العمل، وأرقام الحجز المباشر.">
+    <meta name="keywords" content="دليل الأطباء, حجز عيادات, أرقام أطباء, مواعيد العيادات, دكتور باطنة, دكتور عظام, دكتور أسنان, دكتور أطفال, علاج طبيعي, طبيبك">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="طبيبك | الدليل الطبي الشامل للأطباء والعيادات">
+    <meta property="og:description" content="دليلك المنظم للوصول إلى الأطباء في كافة التخصصات بمؤهلاتهم وعناوينهم وأرقام الحجز المباشر.">
+    <meta property="og:type" content="website">
+
+    <!-- خطوط جوجل العربية الحديثة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        teal: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* إخفاء شريط التمرير الأفقي لأزرار التخصصات مع إبقاء التمرير سلساً */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .modal-backdrop {
+            background-color: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-teal-100 selection:text-teal-900">
+
+    <!-- الشريط العلوي الثابت (Header) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+            <!-- الشعار واسم التطبيق -->
+            <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-3 group focus:outline-none">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-teal-600 to-teal-800 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-stethoscope text-xl sm:text-2xl"></i>
+                </div>
+                <div>
+                    <span class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight block leading-none">
+                        طبيب<span class="text-teal-600">ك</span>
+                    </span>
+                    <span class="text-xs text-slate-500 font-medium hidden sm:block mt-1">الدليل الطبي الشامل وحجز العيادات</span>
+                </div>
+            </a>
+
+            <!-- أزرار الإدارة وإضافة طبيب -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="exportDoctorsJSON()" title="تصدير قاعدة البيانات كملف JSON"
+                    class="hidden md:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:text-teal-700 hover:border-teal-200 hover:bg-teal-50/50 text-sm font-semibold transition-all">
+                    <i class="fa-solid fa-file-export"></i>
+                    <span>تصدير البيانات</span>
+                </button>
+
+                <button onclick="openAddDoctorModal()"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white text-sm sm:text-base font-bold shadow-sm hover:shadow transition-all">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>إضافة طبيب</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow">
+        <!-- قسم البحث الرئيسي (Hero Section) -->
+        <section class="bg-gradient-to-b from-teal-900 via-teal-800 to-teal-700 text-white pt-8 pb-12 sm:pt-12 sm:pb-16 px-4 relative overflow-hidden">
+            <!-- عناصر زخرفية خفيفة -->
+            <div class="absolute inset-0 opacity-10 pointer-events-none">
+                <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white blur-3xl"></div>
+                <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-teal-300 blur-3xl"></div>
+            </div>
+
+            <div class="max-w-5xl mx-auto relative z-10 text-center">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-teal-100 text-xs sm:text-sm font-medium mb-4">
+                    <i class="fa-solid fa-circle-check text-teal-300"></i>
+                    <span>معلومات موثقة • مواعيد دقيقة • تواصل مباشر بدون وسطاء</span>
+                </div>
+
+                <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight mb-3">
+                    ابحث عن طبيبك المناسب في كافة التخصصات
+                </h1>
+                <p class="text-teal-100 text-sm sm:text-lg max-w-2xl mx-auto mb-8 font-normal">
+                    تصفح المؤهلات العلمية، عناوين العيادات، أيام ومواعيد التواجد، وتواصل مباشرة عبر الهاتف أو الواتساب لحجز موعدك بسهولة.
+                </p>
+
+                <!-- شريط البحث والفلاتر المتكامل -->
+                <div class="bg-white rounded-2xl p-3 sm:p-4 shadow-xl text-slate-800 max-w-4xl mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                        <!-- حقل البحث النصي -->
+                        <div class="md:col-span-6 relative">
+                            <label for="searchInput" class="sr-only">ابحث باسم الطبيب، التخصص، أو المنطقة</label>
+                            <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </div>
+                            <input type="text" id="searchInput" oninput="applyFilters()"
+                                placeholder="ابحث باسم الطبيب، التخصص، المؤهل، أو العنوان..."
+                                class="w-full pr-10 pl-9 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white transition-all">
+                            <button id="clearSearchBtn" onclick="clearSearchInput()" class="hidden absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 hover:text-slate-600">
+                                <i class="fa-solid fa-circle-xmark"></i>
+                            </button>
+                        </div>
+
+                        <!-- فلتر المحافظة / المدينة -->
+                        <div class="md:col-span-3 relative">
+                            <label for="cityFilter" class="sr-only">اختر المحافظة أو المدينة</label>
+                            <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-teal-600">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <select id="cityFilter" onchange="applyFilters()"
+                                class="w-full pr-10 pl-3 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm sm:text-base font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white cursor-pointer">
+                                <option value="all">كل المحافظات</option>
+                                <option value="سوهاج">سوهاج</option>
+                                <option value="القاهرة">القاهرة</option>
+                                <option value="الجيزة">الجيزة</option>
+                                <option value="الإسكندرية">الإسكندرية</option>
+                                <option value="أسيوط">أسيوط</option>
+                            </select>
+                        </div>
+
+                        <!-- فلتر يوم التواجد -->
+                        <div class="md:col-span-3 relative">
+                            <label for="dayFilter" class="sr-only">اختر يوم التواجد</label>
+                            <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-teal-600">
+                                <i class="fa-solid fa-calendar-day"></i>
+                            </div>
+                            <select id="dayFilter" onchange="applyFilters()"
+                                class="w-full pr-10 pl-3 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm sm:text-base font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white cursor-pointer">
+                                <option value="all">كل أيام الأسبوع</option>
+                                <option value="السبت">السبت</option>
+                                <option value="الأحد">الأحد</option>
+                                <option value="الاثنين">الاثنين</option>
+                                <option value="الثلاثاء">الثلاثاء</option>
+                                <option value="الأربعاء">الأربعاء</option>
+                                <option value="الخميس">الخميس</option>
+                                <option value="الجمعة">الجمعة</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- شريط التخصصات الطبية (Specialty Pills) -->
+        <nav aria-label="التخصصات الطبية" class="bg-white border-b border-slate-200 sticky top-16 sm:top-20 z-30 shadow-xs">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+                <div id="specialtyPillsContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+                    <!-- يتم توليد أزرار التخصصات ديناميكياً بواسطة JavaScript -->
+                </div>
+            </div>
+        </nav>
+
+        <!-- قسم عرض النتائج وبطاقات الأطباء -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- شريط حالة النتائج وإعادة الضبط -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 id="resultsHeading" class="text-xl sm:text-2xl font-bold text-slate-800">
+                        جميع الأطباء المتاحين
+                    </h2>
+                    <p id="resultsCountText" class="text-sm text-slate-500 mt-0.5">
+                        يتم عرض 0 طبيب
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button id="resetFiltersBtn" onclick="resetAllFilters()" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 text-sm font-semibold transition-colors">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>إلغاء الفلاتر</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شبكة بطاقات الأطباء -->
+            <div id="doctorsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- يتم توليد البطاقات ديناميكياً هنا -->
+            </div>
+
+            <!-- رسالة عدم وجود نتائج -->
+            <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-slate-200 shadow-xs">
+                <div class="w-20 h-20 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4 text-3xl">
+                    <i class="fa-solid fa-user-doctor"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800 mb-2">لم نجد أطباء مطابقين لبحثك</h3>
+                <p class="text-slate-500 max-w-md mx-auto mb-6 text-sm sm:text-base">
+                    جرب البحث بكلمات مختلفة، أو تغيير المحافظة أو يوم التواجد، أو أضف طبيباً جديداً إلى الدليل.
+                </p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-colors">
+                        عرض جميع الأطباء
+                    </button>
+                    <button onclick="openAddDoctorModal()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition-colors">
+                        + إضافة طبيب جديد
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- تذييل الصفحة (Footer) -->
+    <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center">
+                            <i class="fa-solid fa-stethoscope"></i>
+                        </div>
+                        <span class="text-xl font-extrabold text-white">طبيب<span class="text-teal-400">ك</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        منصة متكاملة لتنظيم بيانات الأطباء والعيادات في جميع التخصصات الطبية، لتسهيل وصول المرضى إلى الطبيب المناسب ومعرفة المؤهلات ومواعيد العمل وأرقام الحجز المباشر.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-3">أشهر التخصصات</h3>
+                    <ul class="grid grid-cols-2 gap-2 text-sm text-slate-400">
+                        <li><button onclick="selectSpecialty('باطنة')" class="hover:text-teal-400 transition-colors">طب الباطنة</button></li>
+                        <li><button onclick="selectSpecialty('عظام')" class="hover:text-teal-400 transition-colors">جراحة العظام</button></li>
+                        <li><button onclick="selectSpecialty('علاج طبيعي')" class="hover:text-teal-400 transition-colors">العلاج الطبيعي</button></li>
+                        <li><button onclick="selectSpecialty('أسنان')" class="hover:text-teal-400 transition-colors">طب الأسنان</button></li>
+                        <li><button onclick="selectSpecialty('أطفال')" class="hover:text-teal-400 transition-colors">طب الأطفال</button></li>
+                        <li><button onclick="selectSpecialty('جلدية')" class="hover:text-teal-400 transition-colors">الجلدية والتجميل</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-3">إدارة الدليل</h3>
+                    <p class="text-sm text-slate-400 mb-3">
+                        يمكنك إضافة أطباء جدد أو تعديل البيانات وحفظ نسخة احتياطية من الدليل في أي وقت.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="openAddDoctorModal()" class="px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition-colors">
+                            + إضافة طبيب
+                        </button>
+                        <button onclick="exportDoctorsJSON()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-colors">
+                            تصدير JSON
+                        </button>
+                        <button onclick="confirmResetDefaultData()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-rose-900/60 text-slate-400 hover:text-rose-200 text-xs font-medium transition-colors">
+                            استعادة البيانات الافتراضية
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+                <p>© 2026 تطبيق طبيبك - الدليل الطبي الشامل. جميع الحقوق محفوظة.</p>
+                <p>مصمم لسهولة البحث والوصول السريع للخدمات الطبية</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         نافذة التفاصيل الكاملة للطبيب والحجز (Doctor Profile & Booking Modal)
+    ====================================================================== -->
+    <div id="doctorDetailsModal" class="fixed inset-0 z-50 hidden overflow-y-auto modal-backdrop p-3 sm:p-6" role="dialog" aria-modal="true">
+        <div class="min-h-full flex items-center justify-center">
+            <div id="doctorDetailsContent" class="bg-white rounded-3xl max-w-3xl w-full shadow-2xl overflow-hidden border border-slate-200 my-4 transform transition-all">
+                <!-- يتم ملء التفاصيل ديناميكياً عند الضغط على بطاقة الطبيب -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         نافذة إضافة طبيب جديد (Add New Doctor Modal)
+    ====================================================================== -->
+    <div id="addDoctorModal" class="fixed inset-0 z-50 hidden overflow-y-auto modal-backdrop p-3 sm:p-6" role="dialog" aria-modal="true">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden border border-slate-200 my-4">
+                <!-- رأس النافذة -->
+                <div class="bg-gradient-to-l from-teal-700 to-teal-800 px-6 py-5 text-white flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
+                            <i class="fa-solid fa-user-plus text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-bold">إضافة طبيب جديد للدليل</h3>
+                            <p class="text-xs text-teal-100">أدخل بيانات الطبيب ومواعيد العيادة وأرقام الحجز بدقة</p>
+                        </div>
+                    </div>
+                    <button onclick="closeAddDoctorModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- نموذج الإضافة -->
+                <form id="addDoctorForm" onsubmit="handleAddDoctorSubmit(event)" class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1.5">اسم الطبيب بالكامل <span class="text-rose-500">*</span></label>
+                            <input type="text" id="docName" required placeholder="مثال: د. محمد عبد الرحمن السيد"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1.5">التخصص الرئيسي <span class="text-rose-500">*</span></label>
+                            <select id="docSpecialty" required
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 text-sm bg-white">
+                                <option value="باطنة">باطنة</option>
+                                <option value="عظام">عظام</option>
+                                <option value="علاج طبيعي">علاج طبيعي</option>
+                                <option value="أسنان">أسنان</option>
+                                <option value="أطفال">أطفال</option>
+                                <option value="جلدية">جلدية</option>
+                                <option value="عيون">عيون</option>
+                                <option value="قلب وأوعية دموية">قلب وأوعية دموية</option>
+                                <option value="نساء وتوليد">نساء وتوليد</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1.5">التخصص الدقيق / اللقب المهني <span class="text-rose-500">*</span></label>
+                            <input type="text" id="docSubSpecialty" required placeholder="مثال: استشاري جراحة العظام والمفاصل"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1.5">سعر الكشف التقريبي (ج.م)</label>
+                            <input type="number" id="docFee" placeholder="مثال: 250"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1.5">المؤهلات العلمية والخبرات <span class="text-rose-500">*</span></label>
+                        <textarea id="docQualifications" rows="2" required placeholder="مثال: دكتوراه أمراض الباطنة والجهاز الهضمي - جامعة القاهرة - عضو الجمعية الأوروبية للمناظير"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 text-sm"></textarea>
+                    </div>
+
+                    <!-- بيانات العيادة ومكان التواجد -->
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-4">
+                        <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-hospital text-teal-600"></i>
+                            <span>بيانات العيادة ومواعيد التواجد</span>
+                        </h4>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">المحافظة / المدينة <span class="text-rose-500">*</span></label>
+                                <select id="docCity" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                    <option value="سوهاج">سوهاج</option>
+                                    <option value="القاهرة">القاهرة</option>
+                                    <option value="الجيزة">الجيزة</option>
+                                    <option value="الإسكندرية">الإسكندرية</option>
+                                    <option value="أسيوط">أسيوط</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-600 mb-1">عنوان العيادة بالتفصيل <span class="text-rose-500">*</span></label>
+                                <input type="text" id="docAddress" required placeholder="مثال: شارع المحطة - برج الأطباء - الدور الثالث"
+                                    class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-2">أيام التواجد في العيادة <span class="text-rose-500">*</span></label>
+                            <div class="flex flex-wrap gap-2" id="daysCheckboxes">
+                                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold hover:border-teal-500">
+                                    <input type="checkbox" value="السبت" class="accent-teal-600" checked> السبت
+                                </label>
+                                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold hover:border-teal-500">
+                                    <input type="checkbox" value="الأحد" class="accent-teal-600"> الأحد
+                                </label>
+                                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold hover:border-teal-500">
+                                    <input type="checkbox" value="الاثنين" class="accent-teal-600" checked> الاثنين
+                                </label>
+                                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold hover:border-teal-500">
+                                    <input type="checkbox" value="الثلاثاء" class="accent-teal-600"> الثلاثاء
+                                </label>
+                                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold hover:border-teal-500">
+                                    <input type="checkbox" value="الأربعاء" class="accent-teal-600" checked> الأربعاء
+                                </label>
+                                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold hover:border-teal-500">
+                                    <input type="checkbox" value="الخميس" class="accent-teal-600"> الخميس
+                                </label>
+                                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold hover:border-teal-500">
+                                    <input type="checkbox" value="الجمعة" class="accent-teal-600"> الجمعة
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">مواعيد العمل <span class="text-rose-500">*</span></label>
+                            <input type="text" id="docHours" required placeholder="مثال: من 5:00 مساءً إلى 10:00 مساءً"
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                    </div>
+
+                    <!-- أرقام الحجز -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1.5">رقم الحجز الأساسي (موبايل / واتساب) <span class="text-rose-500">*</span></label>
+                            <input type="tel" id="docPhone1" required placeholder="مثال: 01012345678" dir="ltr"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 text-sm text-right">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1.5">رقم إضافي للعيادة (أرضي أو موبايل)</label>
+                            <input type="tel" id="docPhone2" placeholder="مثال: 0932345678" dir="ltr"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 text-sm text-right">
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-200">
+                        <button type="button" onclick="closeAddDoctorModal()"
+                            class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-bold text-sm transition-colors">
+                            إلغاء
+                        </button>
+                        <button type="submit"
+                            class="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition-colors flex items-center gap-2">
+                            <i class="fa-solid fa-check"></i>
+                            <span>حفظ ونشر الطبيب</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد مخصصة لاستعادة البيانات الافتراضية (بديل confirm) -->
+    <div id="resetConfirmModal" class="fixed inset-0 z-50 hidden overflow-y-auto modal-backdrop p-4" role="dialog" aria-modal="true">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 text-center">
+                <div class="w-14 h-14 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-4 text-2xl">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">استعادة البيانات الافتراضية؟</h3>
+                <p class="text-sm text-slate-600 mb-6">
+                    سيؤدي هذا الإجراء إلى إعادة قائمة الأطباء إلى القائمة الأساسية وحذف أي إضافات قمت بها محلياً.
+                </p>
+                <div class="flex items-center justify-center gap-3">
+                    <button onclick="closeResetConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50">
+                        تراجع
+                    </button>
+                    <button onclick="executeResetDefaultData()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm">
+                        نعم، استعادة الافتراضي
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق (Toast Notification) -->
+    <div id="toastNotification" class="fixed bottom-5 left-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 border border-slate-700">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-teal-400 text-lg"></i>
+            <span id="toastMessage" class="text-sm font-semibold">تم تنفيذ العملية بنجاح</span>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // 1. البيانات الافتراضية للأطباء (مجموعة شاملة ومنظمة)
+        // =====================================================================
+        const DEFAULT_DOCTORS = [
+            {
+                id: "doc-1",
+                name: "د. أحمد محمود الشافعي",
+                specialty: "عظام",
+                subSpecialty: "استشاري جراحة العظام والمفاصل وإصابات الملاعب",
+                qualifications: "دكتوراه جراحة العظام - كلية الطب جامعة القاهرة • زميل الكلية الملكية للجراحين (إنجلترا) • عضو الجمعية المصرية لجراحة العظام",
+                fee: 300,
+                clinics: [
+                    {
+                        branchName: "عيادة سوهاج الرئيسية",
+                        city: "سوهاج",
+                        address: "شارع المحطة - برج النيل الطبي - الدور الرابع",
+                        days: ["السبت", "الاثنين", "الأربعاء"],
+                        hours: "من 5:00 مساءً إلى 10:00 مساءً"
+                    },
+                    {
+                        branchName: "مركز جرجا التخصصي",
+                        city: "سوهاج",
+                        address: "جرجا - شارع الحرية أمام المستشفى العام",
+                        days: ["الخميس"],
+                        hours: "من 2:00 ظهراً إلى 7:00 مساءً"
+                    }
+                ],
+                phones: [
+                    { number: "01004589210", label: "حجز ومواعيد (واتساب)", isWhatsapp: true },
+                    { number: "0932314580", label: "تليفون العيادة الأرضي", isWhatsapp: false }
+                ]
+            },
+            {
+                id: "doc-2",
+                name: "د. سارة عبد العزيز المنشاوي",
+                specialty: "باطنة",
+                subSpecialty: "استشاري أمراض الباطنة العامة والجهاز الهضمي والكبد",
+                qualifications: "دكتوراه الباطنة العامة والمناظير - جامعة عين شمس • استشاري السكر والغدد الصماء • عضو الجمعية الأوروبية لدراسة أمراض الكبد",
+                fee: 250,
+                clinics: [
+                    {
+                        branchName: "عيادة مدينة نصر",
+                        city: "القاهرة",
+                        address: "شارع عباس العقاد - برج الأطباء - الدور السادس",
+                        days: ["الأحد", "الثلاثاء", "الخميس"],
+                        hours: "من 6:00 مساءً إلى 10:30 مساءً"
+                    }
+                ],
+                phones: [
+                    { number: "01119874520", label: "حجز العيادة (واتساب)", isWhatsapp: true },
+                    { number: "0222745890", label: "الاستقبال", isWhatsapp: false }
+                ]
+            },
+            {
+                id: "doc-3",
+                name: "د. كريم طارق الجندي",
+                specialty: "علاج طبيعي",
+                subSpecialty: "استشاري العلاج الطبيعي وتأهيل العمود الفقري وإصابات الملاعب",
+                qualifications: "دكتوراه العلاج الطبيعي - جامعة القاهرة • أخصائي التأهيل الحركي بعد العمليات الجراحية • دبلومة التغذية العلاجية",
+                fee: 200,
+                clinics: [
+                    {
+                        branchName: "مركز الحركة للعلاج الطبيعي",
+                        city: "سوهاج",
+                        address: "حي شرق - شارع 15 بجوار نادي التجديف - الدور الأول",
+                        days: ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس"],
+                        hours: "من 12:00 ظهراً إلى 9:00 مساءً"
+                    }
+                ],
+                phones: [
+                    { number: "01098765432", label: "حجز الجلسات (واتساب)", isWhatsapp: true }
+                ]
+            },
+            {
+                id: "doc-4",
+                name: "د. مريم حسن عبد الله",
+                specialty: "أسنان",
+                subSpecialty: "أخصائي طب وجراحة الفم والأسنان وتجميل وزراعة الأسنان",
+                qualifications: "ماجستير الاستعاضة الصناعية وتجميل الأسنان - جامعة الإسكندرية • زمالة زراعة الأسنان الرقمية • عضو الجمعية المصرية لطب الأسنان",
+                fee: 200,
+                clinics: [
+                    {
+                        branchName: "عيادة سمايل كير - الدقي",
+                        city: "الجيزة",
+                        address: "ميدان الدقي - عمارة مصر للتأمين - الدور الخامس",
+                        days: ["السبت", "الاثنين", "الأربعاء"],
+                        hours: "من 4:00 عصراً إلى 10:00 مساءً"
+                    }
+                ],
+                phones: [
+                    { number: "01223456789", label: "حجز الكشف (واتساب)", isWhatsapp: true },
+                    { number: "01023456780", label: "رقم الطوارئ", isWhatsapp: false }
+                ]
+            },
+            {
+                id: "doc-5",
+                name: "د. خالد إبراهيم النجار",
+                specialty: "أطفال",
+                subSpecialty: "استشاري طب الأطفال وحديثي الولادة وحساسية الصدر",
+                qualifications: "دكتوراه طب الأطفال - جامعة أسيوط • استشاري التغذية العلاجية للأطفال • عضو الجمعية المصرية لطب الأطفال",
+                fee: 220,
+                clinics: [
+                    {
+                        branchName: "عيادة أسيوط التخصصية",
+                        city: "أسيوط",
+                        address: "شارع الجمهورية - برج الصفا الطبي - الدور الثاني",
+                        days: ["السبت", "الأحد", "الثلاثاء", "الأربعاء"],
+                        hours: "من 5:30 مساءً إلى 10:30 مساءً"
+                    }
+                ],
+                phones: [
+                    { number: "01065432198", label: "حجز العيادة (واتساب)", isWhatsapp: true },
+                    { number: "0882341122", label: "تليفون العيادة", isWhatsapp: false }
+                ]
+            },
+            {
+                id: "doc-6",
+                name: "د. نورهان سامي الفقي",
+                specialty: "جلدية",
+                subSpecialty: "استشاري الأمراض الجلدية والتجميل والليزر",
+                qualifications: "ماجستير الأمراض الجلدية والتناسلية - جامعة القصر العيني • دبلومة العلاج بالليزر والتجميل غير الجراحي",
+                fee: 300,
+                clinics: [
+                    {
+                        branchName: "عيادة سكين كير - سموحة",
+                        city: "الإسكندرية",
+                        address: "سموحة - شارع فوزي معاذ - أبراج الصفوة - الدور الثالث",
+                        days: ["الأحد", "الاثنين", "الأربعاء", "الخميس"],
+                        hours: "من 3:00 عصراً إلى 9:00 مساءً"
+                    }
+                ],
+                phones: [
+                    { number: "01554321098", label: "حجز الكشف والليزر (واتساب)", isWhatsapp: true }
+                ]
+            },
+            {
+                id: "doc-7",
+                name: "د. مصطفى كامل عبد الفتاح",
+                specialty: "قلب وأوعية دموية",
+                subSpecialty: "أستاذ واستشاري أمراض القلب والقسطرة العلاجية",
+                qualifications: "دكتوراه أمراض القلب والأوعية الدموية - معهد القلب القومي • زميل الجمعية الأوروبية لأمراض القلب (FESC)",
+                fee: 400,
+                clinics: [
+                    {
+                        branchName: "مركز القلب التخصصي - سوهاج",
+                        city: "سوهاج",
+                        address: "شارع أسيوط سوهاج - أمام مستشفى الجامعة - برج الأمل",
+                        days: ["السبت", "الثلاثاء"],
+                        hours: "من 6:00 مساءً إلى 11:00 مساءً"
+                    },
+                    {
+                        branchName: "عيادة المهندسين",
+                        city: "الجيزة",
+                        address: "شارع جامعة الدول العربية - برج الكوثر الطبي",
+                        days: ["الأحد", "الأربعاء"],
+                        hours: "من 5:00 مساءً إلى 9:30 مساءً"
+                    }
+                ],
+                phones: [
+                    { number: "01001122334", label: "سكرتارية الحجز (واتساب)", isWhatsapp: true },
+                    { number: "0932359988", label: "عيادة سوهاج", isWhatsapp: false }
+                ]
+            },
+            {
+                id: "doc-8",
+                name: "د. هالة فؤاد الشناوي",
+                specialty: "عيون",
+                subSpecialty: "استشاري طب وجراحة العيون وتصحيح الإبصار بالليزك",
+                qualifications: "دكتوراه طب وجراحة العيون - جامعة المنصورة • عضو المجلس العالمي لطب العيون • استشاري جراحات المياه البيضاء والشبكية",
+                fee: 280,
+                clinics: [
+                    {
+                        branchName: "مركز الرؤية للعيون",
+                        city: "القاهرة",
+                        address: "مصر الجديدة - ميدان روكسي - عمارة 14 - الدور الرابع",
+                        days: ["السبت", "الاثنين", "الخميس"],
+                        hours: "من 4:30 عصراً إلى 9:30 مساءً"
+                    }
+                ],
+                phones: [
+                    { number: "01145678901", label: "حجز الكشف والفحوصات (واتساب)", isWhatsapp: true }
+                ]
+            },
+            {
+                id: "doc-9",
+                name: "د. رانيا عادل محمود",
+                specialty: "نساء وتوليد",
+                subSpecialty: "استشاري أمراض النساء والتوليد والحقن المجهري",
+                qualifications: "دكتوراه النساء والتوليد - جامعة سوهاج • دبلومة السونار رباعي الأبعاد ومتابعة الحمل عالي الخطورة",
+                fee: 250,
+                clinics: [
+                    {
+                        branchName: "عيادة الأمومة - سوهاج",
+                        city: "سوهاج",
+                        address: "شارع الجمهورية - برج الياسمين - الدور الثاني",
+                        days: ["الأحد", "الثلاثاء", "الخميس"],
+                        hours: "من 5:00 مساءً إلى 10:00 مساءً"
+                    }
+                ],
+                phones: [
+                    { number: "01029384756", label: "حجز العيادة (واتساب)", isWhatsapp: true },
+                    { number: "0932301144", label: "الاستقبال", isWhatsapp: false }
+                ]
+            }
+        ];
+
+        // قائمة التخصصات مع الأيقونات
+        const SPECIALTIES_CONFIG = [
+            { name: "الكل", icon: "fa-layer-group" },
+            { name: "باطنة", icon: "fa-heart-pulse" },
+            { name: "عظام", icon: "fa-bone" },
+            { name: "علاج طبيعي", icon: "fa-person-walking" },
+            { name: "أسنان", icon: "fa-tooth" },
+            { name: "أطفال", icon: "fa-baby" },
+            { name: "جلدية", icon: "fa-hand-sparkles" },
+            { name: "عيون", icon: "fa-eye" },
+            { name: "قلب وأوعية دموية", icon: "fa-heart" },
+            { name: "نساء وتوليد", icon: "fa-person-pregnant" }
+        ];
+
+        // حالة التطبيق
+        const STORAGE_KEY = "tabibak_doctors_directory_v1";
+        let doctorsList = [];
+        let selectedSpecialty = "الكل";
+
+        // =====================================================================
+        // 2. التهيئة وتحميل البيانات من LocalStorage
+        // =====================================================================
+        document.addEventListener("DOMContentLoaded", () => {
+            loadDoctorsData();
+            renderSpecialtyPills();
+            applyFilters();
+        });
+
+        function loadDoctorsData() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        doctorsList = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.error("Error reading localStorage:", e);
+            }
+            doctorsList = [...DEFAULT_DOCTORS];
+            saveDoctorsData();
+        }
+
+        function saveDoctorsData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(doctorsList));
+            } catch (e) {
+                console.error("Error saving to localStorage:", e);
+            }
+        }
+
+        // =====================================================================
+        // 3. عرض أزرار التخصصات مع عداد الأطباء
+        // =====================================================================
+        function renderSpecialtyPills() {
+            const container = document.getElementById("specialtyPillsContainer");
+            container.innerHTML = "";
+
+            SPECIALTIES_CONFIG.forEach(spec => {
+                const count = spec.name === "الكل"
+                    ? doctorsList.length
+                    : doctorsList.filter(d => d.specialty === spec.name).length;
+
+                const isActive = selectedSpecialty === spec.name;
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.onclick = () => selectSpecialty(spec.name);
+                btn.className = `shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold transition-all cursor-pointer ${
+                    isActive
+                        ? "bg-teal-600 text-white shadow-sm ring-2 ring-teal-600 ring-offset-1"
+                        : "bg-slate-100 text-slate-700 hover:bg-teal-50 hover:text-teal-700"
+                }`;
+
+                btn.innerHTML = `
+                    <i class="fa-solid ${spec.icon} ${isActive ? "text-teal-100" : "text-teal-600"}"></i>
+                    <span>${spec.name}</span>
+                    <span class="px-2 py-0.5 text-xs rounded-full ${
+                        isActive ? "bg-teal-700 text-white" : "bg-white text-slate-600"
+                    }">${count}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function selectSpecialty(specName) {
+            selectedSpecialty = specName;
+            renderSpecialtyPills();
+            applyFilters();
+        }
+
+        // =====================================================================
+        // 4. منطق البحث والفلترة وعرض البطاقات
+        // =====================================================================
+        function applyFilters() {
+            const searchInput = document.getElementById("searchInput");
+            const query = searchInput.value.trim().toLowerCase();
+            const cityVal = document.getElementById("cityFilter").value;
+            const dayVal = document.getElementById("dayFilter").value;
+
+            // إظهار/إخفاء زر مسح نص البحث
+            const clearBtn = document.getElementById("clearSearchBtn");
+            if (query.length > 0) {
+                clearBtn.classList.remove("hidden");
+            } else {
+                clearBtn.classList.add("hidden");
+            }
+
+            // تصفية قائمة الأطباء
+            const filtered = doctorsList.filter(doc => {
+                // فلتر التخصص
+                if (selectedSpecialty !== "الكل" && doc.specialty !== selectedSpecialty) {
+                    return false;
+                }
+
+                // فلتر المحافظة
+                if (cityVal !== "all") {
+                    const hasCity = doc.clinics.some(c => c.city === cityVal);
+                    if (!hasCity) return false;
+                }
+
+                // فلتر اليوم
+                if (dayVal !== "all") {
+                    const hasDay = doc.clinics.some(c => c.days.includes(dayVal));
+                    if (!hasDay) return false;
+                }
+
+                // فلتر البحث النصي
+                if (query.length > 0) {
+                    const clinicsText = doc.clinics.map(c => `${c.branchName} ${c.city} ${c.address}`).join(" ");
+                    const searchable = `${doc.name} ${doc.specialty} ${doc.subSpecialty} ${doc.qualifications} ${clinicsText}`.toLowerCase();
+                    if (!searchable.includes(query)) return false;
+                }
+
+                return true;
+            });
+
+            // تحديث العناوين والعدادات
+            const headingEl = document.getElementById("resultsHeading");
+            const countEl = document.getElementById("resultsCountText");
+            const resetBtn = document.getElementById("resetFiltersBtn");
+
+            headingEl.textContent = selectedSpecialty === "الكل"
+                ? "جميع الأطباء المتاحين"
+                : `أطباء تخصص ${selectedSpecialty}`;
+
+            countEl.textContent = `تم العثور على ${filtered.length} ${filtered.length === 1 ? "طبيب" : "أطباء"}`;
+
+            const isAnyFilterActive = selectedSpecialty !== "الكل" || cityVal !== "all" || dayVal !== "all" || query.length > 0;
+            if (isAnyFilterActive) {
+                resetBtn.classList.remove("hidden");
+                resetBtn.classList.add("inline-flex");
+            } else {
+                resetBtn.classList.add("hidden");
+                resetBtn.classList.remove("inline-flex");
+            }
+
+            renderDoctorsGrid(filtered, dayVal);
+        }
+
+        function clearSearchInput() {
+            document.getElementById("searchInput").value = "";
+            applyFilters();
+        }
+
+        function resetAllFilters() {
+            selectedSpecialty = "الكل";
+            document.getElementById("searchInput").value = "";
+            document.getElementById("cityFilter").value = "all";
+            document.getElementById("dayFilter").value = "all";
+            renderSpecialtyPills();
+            applyFilters();
+        }
+
+        function renderDoctorsGrid(doctors, activeDayFilter) {
+            const grid = document.getElementById("doctorsGrid");
+            const emptyState = document.getElementById("emptyState");
+
+            grid.innerHTML = "";
+
+            if (doctors.length === 0) {
+                grid.classList.add("hidden");
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            grid.classList.remove("hidden");
+            emptyState.classList.add("hidden");
+
+            doctors.forEach(doc => {
+                const primaryClinic = doc.clinics[0];
+                const primaryPhone = doc.phones[0];
+                const whatsappPhone = doc.phones.find(p => p.isWhatsapp) || primaryPhone;
+
+                // استخراج الأحرف الأولى للأيقونة
+                const nameParts = doc.name.replace(/^د\.\s*/, "").split(" ");
+                const initials = nameParts.length >= 2
+                    ? `${nameParts[0][0]} ${nameParts[1][0]}`
+                    : nameParts[0].slice(0, 2);
+
+                const whatsappMsg = encodeURIComponent(`السلام عليكم، أرغب في حجز موعد كشف لدى ${doc.name} (${doc.specialty}) من خلال دليل طبيبك.`);
+                const cleanWaNumber = formatEgyptWhatsappNumber(whatsappPhone.number);
+
+                const card = document.createElement("article");
+                card.className = "bg-white rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-xl hover:border-teal-200 transition-all duration-300 flex flex-col justify-between overflow-hidden group";
+
+                card.innerHTML = `
+                    <div class="p-5 sm:p-6">
+                        <!-- رأس البطاقة: الصورة الرمزية + الاسم + التخصص -->
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-teal-50 to-teal-100 border border-teal-200 text-teal-800 flex items-center justify-center font-extrabold text-lg sm:text-xl shrink-0 group-hover:scale-105 transition-transform">
+                                ${initials}
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-teal-50 text-teal-700 border border-teal-200/70 text-xs font-bold">
+                                        ${doc.specialty}
+                                    </span>
+                                    ${doc.clinics.length > 1 ? `<span class="text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200/70">${doc.clinics.length} عيادات</span>` : ""}
+                                </div>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 truncate group-hover:text-teal-700 transition-colors">
+                                    <button onclick="openDoctorDetails('${doc.id}')" class="text-right hover:underline focus:outline-none">
+                                        ${doc.name}
+                                    </button>
+                                </h3>
+                                <p class="text-xs sm:text-sm font-semibold text-teal-700 mt-0.5 line-clamp-1">
+                                    ${doc.subSpecialty}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- المؤهلات العلمية -->
+                        <div class="bg-slate-50 rounded-2xl p-3 mb-4 border border-slate-100">
+                            <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+                                <i class="fa-solid fa-graduation-cap text-teal-600 mt-1 shrink-0"></i>
+                                <p class="line-clamp-2 leading-relaxed">${doc.qualifications}</p>
+                            </div>
+                        </div>
+
+                        <!-- تفاصيل العيادة الأساسية والمواعيد -->
+                        <div class="space-y-2.5 text-xs sm:text-sm">
+                            <!-- المكان -->
+                            <div class="flex items-start gap-2.5 text-slate-700">
+                                <i class="fa-solid fa-location-dot text-rose-500 mt-1 w-4 text-center shrink-0"></i>
+                                <div>
+                                    <span class="font-bold text-slate-800">${primaryClinic.city}</span> -
+                                    <span>${primaryClinic.address}</span>
+                                </div>
+                            </div>
+
+                            <!-- مواعيد العمل -->
+                            <div class="flex items-start gap-2.5 text-slate-700">
+                                <i class="fa-regular fa-clock text-teal-600 mt-1 w-4 text-center shrink-0"></i>
+                                <span class="font-medium">${primaryClinic.hours}</span>
+                            </div>
+
+                            <!-- أيام التواجد -->
+                            <div class="flex items-start gap-2.5 pt-1">
+                                <i class="fa-regular fa-calendar-check text-teal-600 mt-1.5 w-4 text-center shrink-0"></i>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${primaryClinic.days.map(day => {
+                                        const isHighlighted = activeDayFilter === day;
+                                        return `<span class="px-2 py-0.5 rounded-md text-xs font-bold ${
+                                            isHighlighted
+                                                ? "bg-teal-600 text-white"
+                                                : "bg-slate-100 text-slate-700"
+                                        }">${day}</span>`;
+                                    }).join("")}
+                                </div>
+                            </div>
+
+                            <!-- سعر الكشف إن وجد -->
+                            ${doc.fee ? `
+                            <div class="flex items-center gap-2.5 text-slate-700 pt-0.5">
+                                <i class="fa-solid fa-money-bill-wave text-emerald-600 w-4 text-center shrink-0"></i>
+                                <span>سعر الكشف: <strong class="text-slate-900">${doc.fee} ج.م</strong></span>
+                            </div>` : ""}
+                        </div>
+                    </div>
+
+                    <!-- تذييل البطاقة: أرقام الحجز والتواصل السريع -->
+                    <div class="bg-slate-50/90 border-t border-slate-200/80 p-4 space-y-3">
+                        <!-- شريط رقم الهاتف السريع -->
+                        <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-slate-200">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span class="text-xs text-slate-500 font-medium">للحجز:</span>
+                                <span dir="ltr" class="font-extrabold text-sm sm:text-base text-slate-900 tracking-wide">${primaryPhone.number}</span>
+                            </div>
+                            <button onclick="copyPhoneNumber('${primaryPhone.number}')" title="نسخ الرقم"
+                                class="text-slate-400 hover:text-teal-600 p-1.5 rounded-lg hover:bg-teal-50 transition-colors">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+
+                        <!-- أزرار الإجراءات المباشرة -->
+                        <div class="grid grid-cols-12 gap-2">
+                            <a href="tel:${primaryPhone.number}"
+                                class="col-span-5 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold shadow-xs transition-colors">
+                                <i class="fa-solid fa-phone"></i>
+                                <span>اتصال</span>
+                            </a>
+
+                            <a href="https://wa.me/${cleanWaNumber}?text=${whatsappMsg}" target="_blank" rel="noopener noreferrer"
+                                class="col-span-5 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs transition-colors">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>واتساب</span>
+                            </a>
+
+                            <button onclick="openDoctorDetails('${doc.id}')" title="عرض كافة الفروع والمؤهلات"
+                                class="col-span-2 inline-flex items-center justify-center py-2.5 rounded-xl bg-white border border-slate-300 hover:border-teal-600 hover:text-teal-700 text-slate-700 text-sm font-bold transition-colors">
+                                <i class="fa-solid fa-circle-info"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // =====================================================================
+        // 5. نافذة التفاصيل الكاملة للطبيب ونموذج الحجز المباشر
+        // =====================================================================
+        function openDoctorDetails(doctorId) {
+            const doc = doctorsList.find(d => d.id === doctorId);
+            if (!doc) return;
+
+            const modal = document.getElementById("doctorDetailsModal");
+            const content = document.getElementById("doctorDetailsContent");
+            const whatsappPhone = doc.phones.find(p => p.isWhatsapp) || doc.phones[0];
+            const cleanWaNumber = formatEgyptWhatsappNumber(whatsappPhone.number);
+
+            content.innerHTML = `
+                <!-- رأس النافذة -->
+                <div class="bg-gradient-to-l from-teal-800 to-teal-900 text-white p-6 relative">
+                    <button onclick="closeDoctorDetails()" class="absolute top-5 left-5 w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4 pl-10">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl sm:text-3xl font-extrabold shrink-0">
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </div>
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-teal-500/30 border border-teal-400/40 text-teal-100 text-xs font-bold mb-2">
+                                تخصص ${doc.specialty}
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold">${doc.name}</h2>
+                            <p class="text-teal-100 text-sm sm:text-base mt-1">${doc.subSpecialty}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- جسم النافذة -->
+                <div class="p-6 space-y-6 max-h-[78vh] overflow-y-auto">
+                    <!-- المؤهلات العلمية -->
+                    <div>
+                        <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2 mb-2.5">
+                            <i class="fa-solid fa-award text-teal-600"></i>
+                            <span>المؤهلات العلمية والخبرات</span>
+                        </h3>
+                        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 text-sm text-slate-700 leading-relaxed">
+                            ${doc.qualifications}
+                        </div>
+                    </div>
+
+                    <!-- أماكن التواجد والعيادات -->
+                    <div>
+                        <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2 mb-3">
+                            <i class="fa-solid fa-hospital text-teal-600"></i>
+                            <span>أماكن التواجد ومواعيد العمل (${doc.clinics.length})</span>
+                        </h3>
+                        <div class="grid grid-cols-1 ${doc.clinics.length > 1 ? "md:grid-cols-2" : ""} gap-4">
+                            ${doc.clinics.map((clinic, idx) => `
+                                <div class="border border-slate-200 rounded-2xl p-4 bg-white shadow-2xs space-y-2.5">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-extrabold text-teal-800 text-sm">${clinic.branchName || `العيادة ${idx + 1}`}</span>
+                                        <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">${clinic.city}</span>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-slate-600 flex items-start gap-2">
+                                        <i class="fa-solid fa-location-dot text-rose-500 mt-1"></i>
+                                        <span>${clinic.address}</span>
+                                    </p>
+                                    <p class="text-xs sm:text-sm text-slate-700 font-semibold flex items-center gap-2">
+                                        <i class="fa-regular fa-clock text-teal-600"></i>
+                                        <span>${clinic.hours}</span>
+                                    </p>
+                                    <div class="pt-1 flex flex-wrap gap-1.5">
+                                        ${clinic.days.map(d => `<span class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-200/60 text-xs font-bold">${d}</span>`).join("")}
+                                    </div>
+                                </div>
+                            `).join("")}
+                        </div>
+                    </div>
+
+                    <!-- جميع أرقام الحجز المتاحة -->
+                    <div>
+                        <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2 mb-3">
+                            <i class="fa-solid fa-phone-volume text-teal-600"></i>
+                            <span>أرقام الهواتف المتاحة للحجز والاستفسار</span>
+                        </h3>
+                        <div class="space-y-2.5">
+                            ${doc.phones.map(phone => {
+                                const waNum = formatEgyptWhatsappNumber(phone.number);
+                                const waText = encodeURIComponent(`السلام عليكم، أرغب في حجز موعد مع ${doc.name}.`);
+                                return `
+                                    <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                                        <div>
+                                            <span class="text-xs text-slate-500 block">${phone.label}</span>
+                                            <span dir="ltr" class="text-lg font-extrabold text-slate-900">${phone.number}</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <button onclick="copyPhoneNumber('${phone.number}')"
+                                                class="px-3 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold flex items-center gap-1.5">
+                                                <i class="fa-regular fa-copy"></i>
+                                                <span>نسخ</span>
+                                            </button>
+                                            <a href="tel:${phone.number}"
+                                                class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold flex items-center gap-1.5">
+                                                <i class="fa-solid fa-phone"></i>
+                                                <span>اتصال</span>
+                                            </a>
+                                            ${phone.isWhatsapp ? `
+                                            <a href="https://wa.me/${waNum}?text=${waText}" target="_blank" rel="noopener noreferrer"
+                                                class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5">
+                                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                                <span>واتساب</span>
+                                            </a>` : ""}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join("")}
+                        </div>
+                    </div>
+
+                    <!-- نموذج إرسال طلب حجز سريع عبر واتساب -->
+                    <div class="bg-teal-50/70 border border-teal-200 rounded-2xl p-4 sm:p-5">
+                        <h3 class="text-base font-extrabold text-teal-900 flex items-center gap-2 mb-1">
+                            <i class="fa-brands fa-whatsapp text-emerald-600 text-lg"></i>
+                            <span>تجهيز رسالة حجز سريعة للعيادة</span>
+                        </h3>
+                        <p class="text-xs text-teal-700 mb-4">اكتب بياناتك وسيتم فتح واتساب العيادة برسالة حجز منسقة وجاهزة للإرسال فوراً.</p>
+
+                        <form onsubmit="sendQuickWhatsappBooking(event, '${doc.name}', '${cleanWaNumber}')" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">اسم المريض</label>
+                                <input type="text" id="bookPatientName" required placeholder="اكتب اسمك ثلاثي"
+                                    class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">رقم موبايل المريض</label>
+                                <input type="tel" id="bookPatientPhone" required placeholder="01xxxxxxxxx"
+                                    class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">اختر العيادة</label>
+                                <select id="bookClinicSelect" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm">
+                                    ${doc.clinics.map(c => `<option value="${c.branchName} (${c.city})">${c.branchName} - ${c.city}</option>`).join("")}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">اليوم المفضل للكشف</label>
+                                <select id="bookDaySelect" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm">
+                                    ${[...new Set(doc.clinics.flatMap(c => c.days))].map(d => `<option value="${d}">${d}</option>`).join("")}
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2 pt-1">
+                                <button type="submit"
+                                    class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition-colors flex items-center justify-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                                    <span>إرسال طلب الحجز عبر واتساب الآن</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeDoctorDetails() {
+            document.getElementById("doctorDetailsModal").classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        function sendQuickWhatsappBooking(event, doctorName, cleanWaNumber) {
+            event.preventDefault();
+            const pName = document.getElementById("bookPatientName").value.trim();
+            const pPhone = document.getElementById("bookPatientPhone").value.trim();
+            const clinic = document.getElementById("bookClinicSelect").value;
+            const day = document.getElementById("bookDaySelect").value;
+
+            const message = `السلام عليكم، أرغب في حجز موعد كشف:\n` +
+                `• الطبيب: ${doctorName}\n` +
+                `• العيادة: ${clinic}\n` +
+                `• اليوم المفضل: ${day}\n` +
+                `• اسم المريض: ${pName}\n` +
+                `• رقم التواصل: ${pPhone}\n` +
+                `(عبر دليل طبيبك)`;
+
+            const url = `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+            showToast("تم تجهيز رسالة الحجز وفتح واتساب");
+        }
+
+        // =====================================================================
+        // 6. إضافة طبيب جديد وحفظه
+        // =====================================================================
+        function openAddDoctorModal() {
+            document.getElementById("addDoctorModal").classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeAddDoctorModal() {
+            document.getElementById("addDoctorModal").classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        function handleAddDoctorSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("docName").value.trim();
+            const specialty = document.getElementById("docSpecialty").value;
+            const subSpecialty = document.getElementById("docSubSpecialty").value.trim();
+            const feeVal = document.getElementById("docFee").value.trim();
+            const qualifications = document.getElementById("docQualifications").value.trim();
+            const city = document.getElementById("docCity").value;
+            const address = document.getElementById("docAddress").value.trim();
+            const hours = document.getElementById("docHours").value.trim();
+            const phone1 = document.getElementById("docPhone1").value.trim();
+            const phone2 = document.getElementById("docPhone2").value.trim();
+
+            const selectedDays = Array.from(document.querySelectorAll("#daysCheckboxes input[type='checkbox']:checked"))
+                .map(cb => cb.value);
+
+            if (selectedDays.length === 0) {
+                showToast("يرجى اختيار يوم واحد على الأقل لتواجد الطبيب", "warning");
+                return;
+            }
+
+            const phonesArray = [
+                { number: phone1, label: "رقم الحجز الأساسي (واتساب)", isWhatsapp: true }
+            ];
+            if (phone2) {
+                phonesArray.push({ number: phone2, label: "رقم إضافي للعيادة", isWhatsapp: false });
+            }
+
+            const newDoctor = {
+                id: "doc-" + Date.now(),
+                name: name.startsWith("د.") ? name : `د. ${name}`,
+                specialty,
+                subSpecialty,
+                qualifications,
+                fee: feeVal ? Number(feeVal) : null,
+                clinics: [
+                    {
+                        branchName: `عيادة ${city}`,
+                        city,
+                        address,
+                        days: selectedDays,
+                        hours
+                    }
+                ],
+                phones: phonesArray
+            };
+
+            doctorsList.unshift(newDoctor);
+            saveDoctorsData();
+            renderSpecialtyPills();
+            applyFilters();
+
+            document.getElementById("addDoctorForm").reset();
+            closeAddDoctorModal();
+            showToast(`تمت إضافة ${newDoctor.name} إلى الدليل بنجاح`);
+        }
+
+        // =====================================================================
+        // 7. أدوات مساعدة: نسخ الرقم، تنسيق الواتساب، التصدير، الاستعادة
+        // =====================================================================
+        function copyPhoneNumber(phoneStr) {
+            const tempInput = document.createElement("input");
+            tempInput.value = phoneStr;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand("copy");
+                showToast(`تم نسخ الرقم: ${phoneStr}`);
+            } catch (err) {
+                showToast("تعذر نسخ الرقم تلقائياً", "warning");
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function formatEgyptWhatsappNumber(rawNumber) {
+            const digits = rawNumber.replace(/\D/g, "");
+            if (digits.startsWith("01") && digits.length === 11) {
+                return "2" + digits;
+            }
+            if (digits.startsWith("20")) {
+                return digits;
+            }
+            return digits;
+        }
+
+        function exportDoctorsJSON() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(doctorsList, null, 2));
+            const downloadAnchor = document.createElement("a");
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", "tabibak-doctors-database.json");
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+            showToast("تم تصدير قاعدة بيانات الأطباء بنجاح");
+        }
+
+        function confirmResetDefaultData() {
+            document.getElementById("resetConfirmModal").classList.remove("hidden");
+        }
+
+        function closeResetConfirmModal() {
+            document.getElementById("resetConfirmModal").classList.add("hidden");
+        }
+
+        function executeResetDefaultData() {
+            doctorsList = [...DEFAULT_DOCTORS];
+            saveDoctorsData();
+            resetAllFilters();
+            closeResetConfirmModal();
+            showToast("تمت استعادة البيانات الافتراضية للدليل");
+        }
+
+        let toastTimer;
+        function showToast(message, type = "success") {
+            const toast = document.getElementById("toastNotification");
+            const msgEl = document.getElementById("toastMessage");
+            const iconEl = document.getElementById("toastIcon");
+
+            msgEl.textContent = message;
+            if (type === "warning") {
+                iconEl.className = "fa-solid fa-circle-exclamation text-amber-400 text-lg";
+            } else {
+                iconEl.className = "fa-solid fa-circle-check text-teal-400 text-lg";
+            }
+
+            toast.classList.remove("translate-y-20", "opacity-0");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("translate-y-20", "opacity-0");
+            }, 3000);
+        }
+
+        // إغلاق النوافذ عند الضغط خارجها أو زر Escape
+        window.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closeDoctorDetails();
+                closeAddDoctorModal();
+                closeResetConfirmModal();
+            }
+        });
+
+        document.getElementById("doctorDetailsModal").addEventListener("click", (e) => {
+            if (e.target.id === "doctorDetailsModal" || e.target.firstElementChild === e.target) {
+                closeDoctorDetails();
+            }
+        });
+
+        document.getElementById("addDoctorModal").addEventListener("click", (e) => {
+            if (e.target.id === "addDoctorModal" || e.target.firstElementChild === e.target) {
+                closeAddDoctorModal();
+            }
+        });
+    </script>
+</body>
+</html>
